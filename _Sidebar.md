@@ -7,6 +7,7 @@
  * [command line](Use-From-Command-Line)
 * [Architecture](JTransc-Architecture)
 * [Annotations](JTransc-Annotations)
+* [Minitemplates](Minitemplates)
 * [jtransc-rt-core](jtransc-rt-core)
 * [Cookbook](Cookbook)
  * [Embed Haxe Code](haxe-embed-code)
