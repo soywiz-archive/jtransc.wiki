@@ -1,8 +1,16 @@
 # Table of Contents
 
 * [Home](https://github.com/jtransc/jtransc/wiki)
-* [Using JTransc](https://github.com/jtransc/jtransc/wiki/Using-JTransc)
- * [Maven and options](https://github.com/jtransc/jtransc/wiki/Available-Maven-Options)
+* [Using JTransc](Using-JTransc)
+ * [Maven and options](Available-Maven-Options)
+ * [intelliJ plugin](Use-From-IntelliJ-Plugin)
+ * [command line](Use-From-Command-Line)
+* [Architecture](JTransc-Architecture)
+* [Annotations](JTransc-Annotations)
+* [jtransc-rt-core](jtransc-rt-core)
+* [Cookbook](Cookbook)
+ * [Embed Haxe Code](haxe-embed-code)
+ * [Call Haxe Libraries](haxe-call-libraries)
 
 # Links
 
