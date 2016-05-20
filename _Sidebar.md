@@ -1,7 +1,7 @@
 # Table of Contents
 
 * Using JTransc
-** [Maven and options](https://github.com/jtransc/jtransc/wiki/Available-Maven-Options)
+ * [Maven and options](https://github.com/jtransc/jtransc/wiki/Available-Maven-Options)
 
 # Links
 
