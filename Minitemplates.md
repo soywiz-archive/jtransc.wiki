@@ -31,6 +31,7 @@ Basic syntax:
 Expressions are like other's language expressions. In there you can use normal unary and binary operators, access fields/elements with `.` or `[]` just like in ecmascript based languages.
 And there is an addition called filters. Filters are in postfix positions and are similar to extension methods, and are denoted with pipe `|` symbol. So for example the upper filter could be used like this `{{ "mystring"|upper }}`.
 You can have literals: strings, numbers and arrays.
+Also you can reference variables available in its current context. Inside the `for` tag you can access the iteration variable.
 
 ## Available Standard Tags:
 
@@ -72,3 +73,46 @@ override public function onMouseUp(window:Window, x:Float, y:Float, button:Int):
 }
 
 ```
+
+## Available filters
+
+```
+|upper               - Uppercases the whole string
+|lower               - Lowercases the whole string
+|capitalize          - Uppercases the first character of the string and lowercases the rest
+|trim                - Strips starting and ending whitespace characters
+|join('separator')   - Joins something iterable with the specified separator
+|file_exists('file') - Evaluates to true in the case the specified file exists
+```
+
+## Available identifiers in templates
+
+* `srcFolder`- Operating system full path where target sources (haxe for example) are generated. Example: `target/jtransc-haxe/src`
+* `buildFolder` -  Operating system full path with the jtransc target folder. Example: `target/jtransc-haxe`
+* `haxeExtraFlags` - A List<Pair<String, String>> with flags FLAG=VALUE. Example: `listOf("-lib" to "haxe-ws:0.0.6")`
+* `haxeExtraDefines` - A List<String> with additional defines. Example: `listOf("analyzer=1")`
+* `actualSubtarget` - An object representing the [actual subtarget](https://github.com/jtransc/jtransc/blob/master/jtransc-rt-core/src/com/jtransc/annotation/haxe/HaxeAddSubtarget.java) (that object contains name, alias)
+* `outputFile` - Absolute Path to the expected output file Example: `target/program.js`
+* `release` - Boolean indicating wether this is a release build or not. Example: `true`
+* `debug` - Boolean indicating wether this is a debug build or not. Example: `false`
+* `releasetype` - String indicating kind of release. Possible values: "release" or "debug". Example: `debug`
+* `settings` - A [AstBuildSettings](https://github.com/jtransc/jtransc/blob/master/jtransc-core/src/com/jtransc/ast/ast.kt) object with the whole settings
+* `title` - Specified title in maven configuration
+* `name` - Specified name in maven configuration
+* `package` - Specified package in maven configuration
+* `version` - Specified version in maven configuration
+* `company` - Specified company in maven configuration
+* `initialWidth` - Specified initialWidth in maven configuration
+* `initialHeight` - Specified initialHeightin maven configuration
+* `orientation` - Specified orientation maven configuration. Possible values: (auto, portrait, landscape)
+* `tempAssetsDir` - (Deprecated use mergedAssetsdir)
+* `mergedAssetsDir` - Path to the temporal directory that contains all the assets merged together 
+* `embedResources` - Boolean indicating wether to embed resources or not
+* `assets` - Folder containing assets
+* `hasIcon` - Boolean indicating if there was specified an icon or not
+* `icon` - Path to icon file
+* `libraries` - List of target libraries to include
+* `extra` - Map<String, String> containing all the extra defined configurations
+* `entryPointFile` - File that holds the entrypoint
+* `entryPointClass` - Fully qualified name for the entry point class
+
