@@ -4,7 +4,7 @@
 * [Using JTransc](Using-JTransc)
  * [Maven and options](Available-Maven-Options)
  * [intelliJ plugin](Use-From-IntelliJ-Plugin)
- * [command line](Use-From-Command-Line)
+ * [Command line](Use-From-Command-Line)
 * [Architecture](JTransc-Architecture)
 * [Annotations](JTransc-Annotations)
 * [Minitemplates](Minitemplates)
