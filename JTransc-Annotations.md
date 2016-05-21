@@ -24,21 +24,24 @@ When targeting to Haxe, there are some annotations you can use:
 * `@HaxeAddFilesTemplate` - Include to the target generated sources folder some files from resources folder and process using [Minitemplates](Minitemplates)
 * `@HaxeAddLibraries({"haxe-ws:0.0.6"})` - Include one or more haxe libraries. In the form: `name:version`
 * `@HaxeAddMembers({"var field:Int;"})` - Add some lines at class level. This could include fields, or methods.
-* `@HaxeImports` - 
-* `@HaxeMeta` - 
-* `@HaxeMethodBody	` - 
-* `@HaxeMethodBodyList` - 
-* `@HaxeMethodBodyPost` - 
-* `@HaxeMethodBodyPre` - 
-* `@HaxeNativeConversion` - 
-* `@HaxeRemoveField` - 
+* `@HaxeMeta` - Adds text to the output at meta places. So you can add custom haxe metas.
+* `@HaxeMethodBody(target=name, value=...)` - Body of the method for the specified target. This annotation is @Repeteable using HaxeMethodBodyList annotation. Argument names are `p0`, `p1`, `p2`...
+* `@HaxeMethodBodyPre` - Haxe Source to be prepended to the method for all haxe subtargets
+* `@HaxeMethodBodyPost` - Haxe Source to be appended to the method for all haxe subtargets
+* `@HaxeMethodBodyList({...bodies})` - A list of method bodies
+* `@HaxeNativeConversion` - Specifies a custom Haxe <-> Java conversion for the annotated class.
+* `@HaxeRemoveField` - The specified field won't be included in the generated output source.
 
 ## Haxe specific for custom targets
 
+JTransc allows to define custom builds. Instead of calling Haxe, you can call other command line.
+
+[jtransc-media-lime](https://github.com/jtransc/jtransc-media/tree/master/jtransc-media-lime) is a great example about how to create custom targets.
+
 * `@HaxeAddSubtarget(...)` - Add a haxe custom target that can be used with some custom tooling
-* `@HaxeAddSubtargetList` - Add a list of haxe custom targets
-* `@HaxeCustomBuildCommandLine` - 
-* `@HaxeCustomMain` - 
+* `@HaxeAddSubtargetList{...targets}` - Add a list of haxe custom targets
+* [`@HaxeCustomBuildCommandLine`](https://github.com/jtransc/jtransc/blob/master/jtransc-rt-core/src/com/jtransc/annotation/haxe/HaxeCustomBuildCommandLine.java) - Specify a custom command line for building
+* `@HaxeCustomMain` - Defines a custom main, in the case your tooling requires the bootstrap entry point for example to extend a class.
 
 ## Deprecated
 
@@ -50,3 +53,4 @@ When targeting to Haxe, there are some annotations you can use:
 * `@JTranscPackageClass` - Deprecated
 * `@JTranscPackageClassImpl` - Deprecated
 * `@JTranscReferenceClass` - Deprecated
+* `@HaxeImports` - Deprecated
