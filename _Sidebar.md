@@ -11,6 +11,8 @@
 * [jtransc-rt-core](jtransc-rt-core)
  * [Annotations](JTransc-Annotations)
  * [Optimized API](Optimized-API)
+* [Targets](Targets)
+ * [Haxe](Targets-Haxe)
 * [Cookbook](Cookbook)
  * [Call Haxe Libraries](haxe-call-libraries)
 
