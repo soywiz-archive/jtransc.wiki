@@ -33,3 +33,59 @@ Take into account that some types are converted when called this way.
 * There is [`@HaxeNativeConversion`](JTransc-Annotations#haxe-specific) to specify a custom conversions.
 
 This approach just works when targeting Haxe, so plase before using it, ensure you are using JTransc. Calling `JTranscSystem.isJTransc()` for example or with different mains injecting dependencies.
+
+You can include `haxelib` libraries with the `@HaxeAddLibraries` annotation, and use `MiniTemplates` to reference java methods from Haxe code.
+
+```kotlin
+@HaxeAddMembers("var ws:haxe.net.WebSocket;")
+@HaxeAddLibraries("haxe-ws:0.0.6")
+class WebSocketHaxe(url: String, subprotocols: Array<String>?) : WebSocket(url) {
+	init {
+		ws_init(url, subprotocols)
+		process()
+	}
+
+	@HaxeMethodBody("""
+		if (p1 != null) {
+			this.ws = haxe.net.WebSocket.create(p0._str, cast p1.toArray()); // Array<String>
+		} else {
+			this.ws = haxe.net.WebSocket.create(p0._str);
+		}
+		this.ws.onopen = function() { this.{% METHOD nova.net.ws.WebSocketHaxe:onConnectSend %}(); };
+		this.ws.onclose = function() { this.{% METHOD nova.net.ws.WebSocketHaxe:onDisconnectedSend %}(); };
+		this.ws.onmessageString = function(m:String) { this.{% METHOD nova.net.ws.WebSocketHaxe:onStringMessageSend %}(HaxeNatives.str(m)); };
+	""")
+	private fun ws_init(url: String, subprotocols: Array<String>?) {
+	}
+
+	@HaxeMethodBody("this.ws.process();")
+	private fun process_int(): Unit {
+	}
+
+	private fun process(): Unit {
+		process_int()
+		EventLoop.setTimeout(20) { process() }
+	}
+
+	@JTranscKeep
+	private fun onConnectSend() = onConnect.dispatch(Unit)
+
+	@JTranscKeep
+	private fun onDisconnectedSend() = onDisconnected.dispatch(Unit)
+
+	@JTranscKeep
+	private fun onStringMessageSend(msg: String) = onStringMessage.dispatch(msg)
+
+	@JTranscKeep
+	private fun onBinaryMessageSend(msg: ByteArray) = onBinaryMessage.dispatch(msg)
+
+	@HaxeMethodBody("")
+	override fun connect() = super.connect()
+
+	@HaxeMethodBody("this.ws.sendString(p0._str);")
+	override fun send(message: String) = super.send(message)
+
+	//@HaxeMethodBody("this.ws.sendBytes(haxe.io.Bytes.ofData(p0.data.view.getData()));")
+	override fun send(message: ByteArray) = super.send(message)
+}
+```
