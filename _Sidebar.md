@@ -5,6 +5,7 @@
  * [Maven and options](Available-Maven-Options)
  * [intelliJ plugin](Use-From-IntelliJ-Plugin)
  * [Command line](Use-From-Command-Line)
+ * [Gradle](Gradle)
 * [Architecture](JTransc-Architecture)
 * [Minitemplates](Minitemplates)
 * [jtransc-rt-core](jtransc-rt-core)
