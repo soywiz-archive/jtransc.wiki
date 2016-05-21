@@ -18,16 +18,12 @@ JTransc unsderstand some annotations that are defined in the `jtransc-rt-core` r
 
 When targeting to Haxe, there are some annotations you can use:
 
-* `@HaxeAddAssets` - 
-* `@HaxeAddFilesBeforeBuildTemplate` - 
-* `@HaxeAddFilesRaw` - 
-* `@HaxeAddFilesTemplate` - 
-* `@HaxeAddLibraries` - 
-* `@HaxeAddMembers` - 
-* `@HaxeAddSubtarget` - 
-* `@HaxeAddSubtargetList` - 
-* `@HaxeCustomBuildCommandLine` - 
-* `@HaxeCustomMain` - 
+* `@HaxeAddAssets({"file1", "file2})` - Include some files as assets
+* `@HaxeAddFilesBeforeBuildTemplate({"file1", "file2"})` - Include to the target generated sources folder some files from resources folder and process using [Minitemplates](Minitemplates). Just before building, after knowing everything from the program.
+* `@HaxeAddFilesRaw({"file1", "file2"})` - Include to the target generated sources folder some files from resources folder without processing them just as they are.
+* `@HaxeAddFilesTemplate` - Include to the target generated sources folder some files from resources folder and process using [Minitemplates](Minitemplates)
+* `@HaxeAddLibraries({"haxe-ws:0.0.6"})` - Include one or more haxe libraries. In the form: `name:version`
+* `@HaxeAddMembers({"var field:Int;"})` - Add some lines to the class level. This could include fields, or methods.
 * `@HaxeImports	` - 
 * `@HaxeMeta` - 
 * `@HaxeMethodBody	` - 
@@ -36,6 +32,13 @@ When targeting to Haxe, there are some annotations you can use:
 * `@HaxeMethodBodyPre` - 
 * `@HaxeNativeConversion` - 
 * `@HaxeRemoveField` - 
+
+## Haxe specific for custom targets
+
+* `@HaxeAddSubtarget(...)` - Add a haxe custom target that can be used with some custom tooling
+* `@HaxeAddSubtargetList` - Add a list of haxe custom targets
+* `@HaxeCustomBuildCommandLine` - 
+* `@HaxeCustomMain` - 
 
 ## Deprecated
 
