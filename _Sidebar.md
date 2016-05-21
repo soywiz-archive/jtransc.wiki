@@ -12,7 +12,6 @@
  * [Annotations](JTransc-Annotations)
  * [Optimized API](Optimized-API)
 * [Cookbook](Cookbook)
- * [Embed Haxe Code](haxe-embed-code)
  * [Call Haxe Libraries](haxe-call-libraries)
 
 # Links
