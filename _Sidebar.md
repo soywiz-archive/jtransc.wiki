@@ -14,9 +14,10 @@
 * [Targets](Targets)
  * [Haxe](Targets-Haxe)
 * [Cookbook](Cookbook)
- * [Call Haxe Libraries](haxe-call-libraries)
+ * [Haxe: Call Haxe Libraries](haxe-call-libraries)
+ * [Haxe: Call Android Native methods](haxe-android)
 
 # Links
 
 * [Blog](http://blog.jtransc.com/)
-* [Examples](https://github.com/jtransc/jtransc-examples)
+* [Examples repository](https://github.com/jtransc/jtransc-examples)
