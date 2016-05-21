@@ -23,8 +23,8 @@ When targeting to Haxe, there are some annotations you can use:
 * `@HaxeAddFilesRaw({"file1", "file2"})` - Include to the target generated sources folder some files from resources folder without processing them just as they are.
 * `@HaxeAddFilesTemplate` - Include to the target generated sources folder some files from resources folder and process using [Minitemplates](Minitemplates)
 * `@HaxeAddLibraries({"haxe-ws:0.0.6"})` - Include one or more haxe libraries. In the form: `name:version`
-* `@HaxeAddMembers({"var field:Int;"})` - Add some lines to the class level. This could include fields, or methods.
-* `@HaxeImports	` - 
+* `@HaxeAddMembers({"var field:Int;"})` - Add some lines at class level. This could include fields, or methods.
+* `@HaxeImports` - 
 * `@HaxeMeta` - 
 * `@HaxeMethodBody	` - 
 * `@HaxeMethodBodyList` - 
