@@ -94,23 +94,27 @@ task distWindows(type: JTranscDistTask) {
 	target = "haxe:cpp"
 	outputFile = "program.exe"
 	minimizedNames = false
+	debug = false
 }
 
 task runWindows(type: JTranscRunTask) {
 	target = "haxe:cpp"
 	//outputFile = "program.exe"
 	minimizedNames = false
+	debug = true
 }
 
 task distHtml(type: JTranscDistTask) {
 	target = "haxe:js"
 	outputFile = "program.js"
 	minimizedNames = true
+	debug = false
 }
 
 task runHtml(type: JTranscRunTask) {
 	target = "haxe:js"
 	//outputFile = "program.js"
 	minimizedNames = false
+	debug = true
 }
 ```
