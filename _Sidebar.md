@@ -16,6 +16,8 @@
 * [Cookbook](Cookbook)
  * [Haxe: Call Haxe Libraries](haxe-call-libraries)
  * [Haxe: Call Android Native methods](haxe-android)
+ * [Haxe: Embed C++ code](haxe-embed-cpp)
+ * [Haxe: Use JNA](haxe-jna)
 
 # Links
 
