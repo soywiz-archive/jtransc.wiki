@@ -1,3 +1,97 @@
-Gradle is not yet supported. In the meantime you can exec maven inside gradle.
+Gradle supported. [Example here](https://github.com/jtransc/jtransc/blob/master/jtransc-gradle-plugin/example/build.gradle)
 
-[It will be supported soon](https://github.com/jtransc/jtransc/issues/36)
+Template:
+
+```
+apply plugin: "java"
+apply plugin: "jtransc"
+apply plugin: 'application'
+
+ext.jtranscVersion = "0.2.5"
+
+mainClassName = "com.example.HelloWorld"
+
+sourceSets {
+	main {
+		java { srcDir 'src' }
+		resources { srcDir 'resources' }
+	}
+}
+
+buildscript {
+	repositories {
+		mavenLocal()
+		mavenCentral()
+	}
+	dependencies {  classpath "com.jtransc:jtransc-gradle-plugin:0.2.5" }
+}
+
+repositories {
+	mavenLocal()
+	mavenCentral()
+}
+
+dependencies {
+	//compile group: 'com.jtransc.media', name: 'jtransc-media', version: '$jtranscVersion'
+	compile "com.jtransc.media:jtransc-media-lime:$jtranscVersion"
+	testCompile group: 'junit', name: 'junit', version: '4.+'
+}
+
+jtransc {
+	// Optional properties (https://github.com/jtransc/jtransc/blob/master/jtransc-gradle-plugin/src/com/jtransc/gradle/JTranscExtension.kt)
+	// tittle = "App Title"
+	// name = "AppName"
+	// version = "0.0.1"
+	// target = "haxe:js"
+	// output: String? = null
+	// extra = hashMapOf<String?, String?>()
+	// company = "MyCompany"
+	// package_ = "com.test"
+	// embedResources = true
+	// libraries = arrayListOf<String>()
+	// assets = arrayListOf<File>()
+	// debug = true
+	// initialWidth = 1280
+	// initialHeight = 720
+	// vsync = true
+	// resizable = true
+	// borderless = false
+	// fullscreen = false
+	// icon: String? = null
+	// orientation = "auto"
+	// relooper = false
+	// minimizeNames = false
+	// analyzer = false
+}
+
+// Defined tasks
+
+// Building tasks:
+// - jtransc:cpp
+// - jtransc:js
+// - jtransc:neko
+// - jtransc:php
+
+// Building and running tasks:
+// - jtransc:runCpp
+// - jtransc:runNeko
+// - jtransc:runNodeJs
+// - jtransc:runPhp
+// - jtransc:runSwd
+
+// Custom Building/running tasks:
+// - jtransc:jtransc (must specify target and outputFile options)
+// - jtransc:runJtransc (must specify target and outputFile options)
+
+task windows(type: JTransBuildTask) {
+	target = "haxe:cpp"
+	outputFile = "program.exe"
+	minimizedNames = false
+}
+
+task runWindows(type: JTransBuildAndRunTask) {
+	target = "haxe:cpp"
+	outputFile = "program.exe"
+	minimizedNames = false
+}
+```
