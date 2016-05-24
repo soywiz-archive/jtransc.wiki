@@ -25,3 +25,9 @@ Files involved:
 * `file.mobileprovision`
 * `developer_identity.pem`
 * `iphone_dev.p12`
+
+Package Adobe AIR APP:
+
+```
+adt -package -target ipa-app-store -storetype pkcs12 -keystore $P12 -provisioning-profile $MOBILEPROFILE $name.ipa app.xml $name.swf assets
+```
