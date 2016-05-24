@@ -17,3 +17,11 @@ Using CSR, generate a Certificate and then a Provisioning Profile:
 openssl x509 -in ios_development.cer -inform DER -out developer_identity.pem -outform PEM
 openssl pkcs12 -export -inkey myprivkey.key -in developer_identity.pem -out iphone_dev.p12
 ```
+
+Files involved:
+* `myprivkey.key`
+* `request.csr`
+* `ios_development.cer`
+* `file.mobileprovision`
+* `developer_identity.pem`
+* `iphone_dev.p12`
