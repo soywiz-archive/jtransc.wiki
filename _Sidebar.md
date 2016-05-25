@@ -16,6 +16,7 @@
 * [Libraries](Libraries)
  * [jtransc-media](jtransc-media)
  * [gdx-backend-jtransc](gdx-backend-jtransc)
+* [Debugging](Debugging)
 * [Cookbook](Cookbook)
  * [Haxe: Call Haxe Libraries](Call-Haxe-Libraries)
  * [Haxe: Call Android Native methods](haxe-android)
