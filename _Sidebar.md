@@ -2,7 +2,7 @@
 
 * [Home](https://github.com/jtransc/jtransc/wiki)
 * [Using JTransc](Using-JTransc)
- * [Set-UP](Requirements / Set-Up)
+ * [Requirements / Setup](Setup)
  * [Maven and options](Available-Maven-Options)
  * [intelliJ plugin](Use-From-IntelliJ-Plugin)
  * [Command line](Use-From-Command-Line)
