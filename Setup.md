@@ -15,6 +15,8 @@ Commands required to generate language-specific binaries:
 * C#: `haxelib install hxcs`
 * Java (inception): `haxelib install hxjava`
 
+Update. After this issue is done [https://github.com/jtransc/jtransc/issues/43](https://github.com/jtransc/jtransc/issues/43), haxe is installed automatically at `$HOME/.jtransc/haxe/version/`
+
 ## Platform specific
 
 Gradle plugin provides two tasks per target: runXXX which runs application in debug mode (can be slow on C++), and distXXX which generates a release version of the application.
