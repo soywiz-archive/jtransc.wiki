@@ -1,1 +1,1 @@
-JTransc has a growing ecosystem of libraries. Check the sidebar to access most common libraries.
+Wiki has been replaced with [http://docs.jtransc.com/](http://docs.jtransc.com/)
