@@ -1,3 +1,1 @@
-Cookbook with examples about how to do specific things.
-
-* [Call Haxe Libraries](haxe-call-libraries)
+Wiki has been replaced with [http://docs.jtransc.com/](http://docs.jtransc.com/)
